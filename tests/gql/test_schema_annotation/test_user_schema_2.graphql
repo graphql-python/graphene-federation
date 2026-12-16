@@ -18,7 +18,7 @@ type User @key(fields: "email") @key(fields: "userId") {
 """
 A string-serialized scalar represents a set of fields that's passed to a federated directive, such as @key, @requires, or @provides
 """
-scalar FieldSet
+scalar federation__FieldSet
 
 """This string-serialized scalar represents a JWT scope"""
 scalar federation__Scope
