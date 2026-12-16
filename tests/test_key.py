@@ -43,6 +43,20 @@ def test_key_non_existing_field_failure():
     assert '@key, field "potato" does not exist on type "A"' == str(err.value)
 
 
+def test_field_set_scalar_is_prefixed():
+    @key("id")
+    class User(ObjectType):
+        id = ID()
+
+    class Query(ObjectType):
+        user = Field(User)
+
+    schema = build_schema(query=Query, federation_version=LATEST_VERSION)
+    sdl = sdl_query(schema)
+    assert "scalar federation__FieldSet" in sdl
+    assert "scalar FieldSet" not in sdl
+
+
 def test_compound_primary_key():
     class Organization(ObjectType):
         registration_number = ID()
